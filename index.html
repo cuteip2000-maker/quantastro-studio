@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quantastro Studio</title>
+<meta name="description" content="騎乘影片、3D 動畫與互動仿真：Quantastro 的動畫工作室。">
+<meta property="og:title" content="Quantastro Studio">
+<meta property="og:description" content="騎乘影片、3D 動畫與互動仿真：Quantastro 的動畫工作室。">
+<meta property="og:url" content="https://studio.quantastro.org/">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161c'/%3E%3Ccircle cx='9' cy='20' r='5.5' fill='none' stroke='%23ff9f43' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='20' r='5.5' fill='none' stroke='%23ff9f43' stroke-width='2.4'/%3E%3Cpath d='M9 20l5-9h6l3 9M14 11l2 9' fill='none' stroke='%23f4efe6' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#14161c;--panel:#1c1f27;--panel2:#252935;--line:#353a48;--text:#f4efe6;--muted:#b3b8c6;--accent:#ff9f43;--ink:#1a1408;--teal:#5fd3c4;--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--wide:1180px;--latin:Lexend,"Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:calc(var(--wide) + 2*var(--gut));margin:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:var(--ink);padding:6px 12px;border-radius:6px;z-index:9}
+
+.top{position:sticky;top:0;z-index:5;background:rgba(20,22,28,.92);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font:700 19px/1 var(--latin);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{padding:6px 11px;border-radius:7px;color:var(--muted);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--text);background:var(--panel2)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:48px 30px}
+.eyebrow{margin:0 0 12px;color:var(--accent);font:700 14px/1.4 var(--latin);letter-spacing:.1em}
+h1{margin:0;font-size:clamp(31px,4.2vw,52px);line-height:1.2;font-weight:900}
+.lead{max-width:30em;margin:18px 0 24px;color:var(--muted);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:9px;border:1px solid var(--line);font-weight:700;text-decoration:none;cursor:pointer;background:transparent}
+.btn:hover{background:var(--panel2)}.btn.main{background:var(--accent);border-color:var(--accent);color:var(--ink)}.btn.main:hover{background:#ffb874}
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:26px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.stats b{color:var(--text);font:700 21px/1 var(--latin);margin-right:5px}
+
+.stage{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#232a3d 0%,#3b3550 55%,#ff9f43 140%);border:1px solid var(--line)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.road{animation:road 1.2s linear infinite}
+.hill{animation:hill 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes road{to{transform:translateX(-80px)}}
+@keyframes hill{to{transform:translateX(-640px)}}
+
+section{padding-block:30px;scroll-margin-top:60px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:16px}
+h2{margin:0;font-size:27px;line-height:1.3;font-weight:900}
+.head p{margin:0;color:var(--muted);font-size:15px}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);width:100%;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left;text-decoration:none;cursor:pointer}
+.feature+.feature{margin-top:14px}.feature:hover{border-color:var(--accent)}
+.feature .thumb{margin:0;border-radius:0;aspect-ratio:auto;min-height:260px}
+.fbody{display:flex;flex-direction:column;justify-content:center;padding:26px clamp(20px,4vw,40px)}
+.fbody h3{margin:4px 0 8px;font-size:clamp(24px,3vw,32px);line-height:1.25;font-weight:900}
+.fbody p{margin:0 0 16px;color:var(--muted)}.go{color:var(--accent);font-weight:700}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{min-height:38px;padding:4px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer}
+.chip:hover{color:var(--text);background:var(--panel2)}.chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--ink);font-weight:700}
+.chip small{margin-left:4px;font:500 12px var(--latin);opacity:.75}
+.sub .chip{min-height:34px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}
+.card{display:flex;flex-direction:column;padding:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;text-decoration:none;cursor:pointer;width:100%}
+.card:hover{background:var(--panel2);border-color:#4a5164}
+.card.soon{cursor:default}.card.soon:hover{background:var(--panel);border-color:var(--line)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 30% 30%,var(--c1,#3a4260),var(--c2,#191c26) 75%)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ico{position:absolute;inset:0;margin:auto;width:64px;height:64px;opacity:.85}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(20,22,28,.82);display:grid;place-items:center}.play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+.badge{position:absolute;left:10px;top:10px;padding:1px 9px;border-radius:5px;background:rgba(20,22,28,.85);color:var(--text);font-size:12.5px;font-weight:700}
+.badge.wip{background:var(--teal);color:#0d2420}
+.kind{display:flex;justify-content:space-between;gap:8px;padding:12px 16px 0;color:var(--muted);font-size:13px;font-weight:500}
+.new{color:var(--ink);background:var(--accent);padding:0 7px;border-radius:4px;font:700 11px/19px var(--latin)}
+.card h3{margin:3px 16px 4px;font-size:18px;line-height:1.4;font-weight:700}
+.card p{margin:0 16px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.empty{padding:38px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.about div{padding:18px 18px 16px;border-top:3px solid var(--accent);background:var(--panel);border-radius:0 0 10px 10px}
+.about div:nth-child(2){border-color:var(--teal)}.about div:nth-child(3){border-color:#c7a6ff}.about div:nth-child(4){border-color:#8fd16b}
+.about h3{margin:0 0 4px;font-size:18px}.about p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+footer{margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding-block:22px calc(22px + env(safe-area-inset-bottom))}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+dialog{width:min(960px,calc(100vw - 24px));padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
+dialog::backdrop{background:rgba(6,7,10,.88)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px}.dh h3{margin:0;font-size:17px;line-height:1.4}
+.x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;font-size:22px;line-height:1;cursor:pointer}.x:hover{background:var(--panel2)}
+.vid{aspect-ratio:16/9;background:#000}.vid iframe{display:block;width:100%;height:100%;border:0}
+
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:18px}.lead{font-size:17px}
+ .feature{grid-template-columns:minmax(0,1fr)}.feature .thumb{min-height:0;aspect-ratio:16/9}
+}
+@media(max-width:560px){.top .wrap{gap:8px;min-height:54px}.brand{font-size:17px}.nav a{padding:6px 7px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel,.road,.hill{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#works">跳到作品列表</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Quantastro <span>Studio</span></a>
+  <nav class="nav" aria-label="作品分類">
+    <a href="#ride">騎乘</a><a href="#anim">動畫</a><a href="#sim">仿真</a><a href="#making">幕後</a><a href="https://quantastro.org/">主站</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">QUANTASTRO STUDIO</p>
+    <h1>騎乘、動畫與仿真，<br>讓科學動起來。</h1>
+    <p class="lead">用 3D 動畫走一趟騎乘路線，用模擬看懂輪子為什麼不會倒。這裡是 Quantastro 的動畫工作室。</p>
+    <div class="cta"><a class="btn main" href="#works">看作品</a><a class="btn" href="https://quantastro.org/">回 Quantastro 主站</a></div>
+    <ul class="stats" id="stats"></ul>
+  </div>
+  <div class="stage" role="img" aria-label="一輛腳踏車在山路上前進的動畫">
+    <svg viewBox="0 0 640 400" aria-hidden="true">
+      <circle cx="500" cy="96" r="34" fill="#ffd9a8" opacity=".9"/>
+      <g class="hill"><path d="M0 300 C80 220 160 230 240 270 S400 210 480 260 S600 240 640 270 L640 400 L0 400Z M640 300 C720 220 800 230 880 270 S1040 210 1120 260 S1240 240 1280 270 L1280 400 L640 400Z" fill="#2b3044"/></g>
+      <rect y="318" width="640" height="82" fill="#1b1e29"/>
+      <g class="road"><path d="M0 352h40M80 352h40M160 352h40M240 352h40M320 352h40M400 352h40M480 352h40M560 352h40M640 352h40M720 352h40" stroke="#ff9f43" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+      <g transform="translate(250 220)">
+        <g class="wheel"><circle cx="0" cy="80" r="42" fill="none" stroke="#f4efe6" stroke-width="6"/><path d="M0 38v84M-42 80h84M-30 50l60 60M30 50l-60 60" stroke="#f4efe6" stroke-width="2" opacity=".6"/></g>
+        <g class="wheel"><circle cx="150" cy="80" r="42" fill="none" stroke="#f4efe6" stroke-width="6"/><path d="M150 38v84M108 80h84M120 50l60 60M180 50l-60 60" stroke="#f4efe6" stroke-width="2" opacity=".6"/></g>
+        <path d="M0 80 L55 80 L45 20 L118 20 L150 80 M55 80 L118 20 M45 20 L38 6 M118 20 L112 -4 L132 -8" fill="none" stroke="#ff9f43" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M26 6h26" stroke="#f4efe6" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="55" cy="80" r="9" fill="#f4efe6"/>
+      </g>
+    </svg>
+  </div>
+</div></div>
+
+<section id="featured" hidden><div class="wrap">
+  <div class="head"><h2>精選作品</h2></div>
+  <div id="features"></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <div class="head"><h2>全部作品</h2><p id="count"></p></div>
+  <div class="chips" id="types" role="group" aria-label="依類型篩選"></div>
+  <div class="chips sub" id="series" role="group" aria-label="依系列篩選" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head"><h2>這裡會有什麼</h2></div>
+  <div class="about">
+    <div><h3>騎乘影片</h3><p>腳踏車、單輪車和騎乘路線的 3D 動畫，也包括騎乘安全。</p></div>
+    <div><h3>動畫短片</h3><p>3D 動畫、卡通和科學小故事。</p></div>
+    <div><h3>互動仿真</h3><p>在網頁上就能玩的模擬：輪子、齒輪、平衡與轉彎。</p></div>
+    <div><h3>幕後製作</h3><p>Blender 場景、預覽圖和成品的對照，看動畫怎麼做出來。</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Quantastro Studio</span><nav><a href="https://quantastro.org/">Quantastro 主站</a><a href="https://quantastro.org/island/">星星糖好奇島</a></nav></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h3 id="dt"></h3><button class="x" id="dx" aria-label="關閉影片">×</button></div>
+  <div class="vid" id="vid"></div>
+</dialog>
+
+<script src="data/catalog.js"></script>
+<script>
+const TYPES=[['all','全部'],['ride','騎乘影片'],['anim','動畫短片'],['sim','互動仿真'],['making','幕後製作']];
+const TYPE_NAME=Object.fromEntries(TYPES),COLORS={ride:['#5a3a1c','#1f1a16'],anim:['#3d2f5c','#1a1726'],sim:['#1f4a46','#141f1e'],making:['#334a26','#161d13']};
+const ICONS={ride:'<circle cx="16" cy="44" r="12"/><circle cx="48" cy="44" r="12"/><path d="M16 44l10-20h14l8 20M26 24l8 20"/>',anim:'<rect x="8" y="14" width="48" height="36" rx="5"/><path d="M27 24l13 8-13 8z"/>',sim:'<circle cx="32" cy="32" r="20"/><path d="M32 12v40M12 32h40M18 18l28 28"/>',making:'<path d="M14 50l18-36 18 36z"/><path d="M23 32h18"/>'};
+const EMPTY={ride:'騎乘影片正在製作中，很快就會上架。',anim:'動畫短片正在製作中。',sim:'互動仿真正在準備中。',making:'幕後製作正在整理中。'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>{u=String(u||'');return /^(https?:\/\/|[\w.-]+\/|[\w.-]+$)/i.test(u)&&!/^(javascript|data):/i.test(u)?u:'#';};
+const ytId=v=>/^[\w-]{11}$/.test(v||'')?v:'';
+const ITEMS=(window.STUDIO_ITEMS||[]).filter(i=>i&&TYPE_NAME[i.type]&&i.title);
+const ready=i=>!i.soon&&(ytId(i.youtube)||i.url);
+const state={type:'all',series:''};
+
+function stats(){const n=ITEMS.filter(ready).length,w=ITEMS.length-n,a=[];
+ if(n)a.push([n,'部作品']);if(w)a.push([w,'部製作中']);a.push([TYPES.length-1,'種類型']);
+ $('stats').innerHTML=a.map(([v,l])=>`<li><b>${v}</b>${l}</li>`).join('');}
+
+function thumb(i){const v=ytId(i.youtube),[c1,c2]=COLORS[i.type];
+ const art=i.image?`<img src="${esc(safe(i.image))}" alt="" loading="lazy">`:v?`<img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120)this.remove()">`:`<svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#f4efe6" stroke-width="3" stroke-linejoin="round" aria-hidden="true">${ICONS[i.type]}</svg>`;
+ const badge=i.soon?'<span class="badge wip">製作中</span>':'';
+ const play=v&&!i.soon?'<span class="play"><svg viewBox="0 0 16 16"><path d="M2 1l13 7-13 7z"/></svg></span>':'';
+ return `<div class="thumb" style="--c1:${c1};--c2:${c2}">${art}${play}${badge}</div>`;}
+
+function wrapLink(i,cls,inner){const v=ytId(i.youtube);
+ if(!ready(i))return `<div class="${cls} soon" aria-label="${esc(i.title)}（製作中）">${inner}</div>`;
+ return v?`<button class="${cls}" data-v="${v}" data-t="${esc(i.title)}">${inner}</button>`:`<a class="${cls}" href="${esc(safe(i.url))}" target="_blank" rel="noopener">${inner}</a>`;}
+
+function card(i){return wrapLink(i,'card',`${thumb(i)}<span class="kind"><span>${esc(TYPE_NAME[i.type])}${i.series?' · '+esc(i.series):''}</span>${i.isNew?'<span class="new">NEW</span>':''}</span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>`);}
+
+function features(){const f=ITEMS.filter(i=>i.featured&&ready(i));$('featured').hidden=!f.length;
+ $('features').innerHTML=f.map(i=>wrapLink(i,'feature',`${thumb(i)}<div class="fbody"><span class="kind" style="padding:0">${esc(TYPE_NAME[i.type])}</span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p><span class="go">${ytId(i.youtube)?'播放影片':'開始玩'} →</span></div>`)).join('');}
+
+function render(){
+ $('types').innerHTML=TYPES.map(([k,l])=>{const n=k==='all'?ITEMS.length:ITEMS.filter(i=>i.type===k).length;return `<button class="chip" data-type="${k}" aria-pressed="${state.type===k}">${l}<small>${n}</small></button>`;}).join('');
+ const pool=ITEMS.filter(i=>state.type==='all'||i.type===state.type),ser=[...new Set(pool.map(i=>i.series).filter(Boolean))];
+ $('series').hidden=ser.length<2;
+ $('series').innerHTML=`<button class="chip" data-series="" aria-pressed="${!state.series}">全部系列</button>`+ser.map(s=>`<button class="chip" data-series="${esc(s)}" aria-pressed="${state.series===s}">${esc(s)}<small>${pool.filter(i=>i.series===s).length}</small></button>`).join('');
+ const list=pool.filter(i=>!state.series||i.series===state.series).map((x,n)=>[x,n]).sort((a,b)=>(ready(b[0])-ready(a[0]))||((b[0].isNew?1:0)-(a[0].isNew?1:0))||a[1]-b[1]).map(a=>a[0]);
+ $('grid').innerHTML=list.map(card).join('');$('count').textContent=`共 ${list.length} 項`;
+ $('empty').hidden=list.length>0;if(!list.length)$('empty').textContent=EMPTY[state.type]||'這裡還沒有內容。';}
+function setType(t,scroll){state.type=TYPE_NAME[t]?t:'all';state.series='';render();if(scroll)$('works').scrollIntoView();}
+
+function openVideo(id,title){$('dt').textContent=title;$('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;$('dlg').showModal();}
+const closeVideo=()=>{$('vid').innerHTML='';if($('dlg').open)$('dlg').close();};$('dx').onclick=closeVideo;
+$('dlg').addEventListener('close',()=>$('vid').innerHTML='');$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeVideo();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)openVideo(b.dataset.v,b.dataset.t);});
+$('types').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){history.replaceState(null,'',b.dataset.type==='all'?location.pathname:'#'+b.dataset.type);setType(b.dataset.type);}});
+$('series').addEventListener('click',e=>{const b=e.target.closest('[data-series]');if(b){state.series=b.dataset.series;render();}});
+function fromHash(){const h=location.hash.slice(1);if(TYPE_NAME[h]&&h!=='all'){setType(h,true);return true;}return false;}
+addEventListener('hashchange',fromHash);
+$('yr').textContent=new Date().getFullYear();
+stats();features();if(!fromHash())render();
+</script>
+</body>
+</html>

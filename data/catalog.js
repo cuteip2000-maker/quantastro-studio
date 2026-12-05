@@ -1,0 +1,23 @@
+/* ==========================================================
+   Quantastro Studio 作品清單：想新增作品，只要改這個檔案
+   詳細說明請看 README.md。新的加在最上面，每一筆結尾加逗號。
+
+   type 可用：
+     ride    騎乘影片（腳踏車、單輪車、騎乘故事）
+     anim    動畫短片（3D 動畫、卡通、科學小故事）
+     sim     互動仿真（網頁上就能玩的 3D 或物理模擬）
+     making  幕後製作（Blender 場景、預覽圖、製作過程）
+
+   影片：youtube 填 YouTube 網址 watch?v= 後面的 11 個字元
+   互動仿真：url 填網址（例如 sims/bike-balance.html 或 https://quantastro.org/games/...）
+   還沒完成的作品：加上 soon:true，會顯示「製作中」，不能點
+   可選：series 系列名稱、featured:true 放到最上方大卡片、image 封面圖、isNew:true 顯示 NEW
+
+   範例：
+   // { type:'ride', title:'作品名稱', desc:'一句話介紹', youtube:'dQw4w9WgXcQ', series:'騎乘安全', date:'2026-12-31' },
+   ========================================================== */
+window.STUDIO_ITEMS = [
+  { type:'ride', title:'夜騎安全 5 件事（3D 版）', desc:'晚上騎車要注意的 5 件事，用 Blender 3D 動畫走一趟夜路。', series:'騎乘安全', soon:true, date:'2026-12-05' },
+  { type:'ride', title:'南庄老街美食團（3D 版）', desc:'騎車逛南庄老街、一路找美食的 3D 騎乘動畫。', series:'騎乘路線', soon:true, date:'2026-12-05' },
+  { type:'ride', title:'北斗國中獨輪車錦標賽', desc:'一個輪子也能比賽：北斗國中的獨輪車錦標賽。', series:'單輪車', soon:true, date:'2026-12-05' },
+];
