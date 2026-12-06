@@ -18,6 +18,7 @@
    ========================================================== */
 window.STUDIO_ITEMS = [
   { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌', desc:'用 AI 製作的原創音樂 MV。', youtube:'Wl6Rc68VAtM', series:'AI 音樂 MV', featured:true, isNew:true, date:'2026-12-06' },
+  { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌（1 分鐘版）', desc:'同一首 AI 原創音樂 MV 的 1 分鐘精華版。', youtube:'AGVbPgLbINM', series:'AI 音樂 MV', isNew:true, date:'2026-12-06' },
   { type:'ride', title:'夜騎安全 5 件事（3D 版）', desc:'晚上騎車要注意的 5 件事，用 Blender 3D 動畫走一趟夜路。', series:'騎乘安全', soon:true, date:'2026-12-05' },
   { type:'ride', title:'南庄老街美食團（3D 版）', desc:'騎車逛南庄老街、一路找美食的 3D 騎乘動畫。', series:'騎乘路線', soon:true, date:'2026-12-05' },
   { type:'ride', title:'北斗國中獨輪車錦標賽', desc:'一個輪子也能比賽：北斗國中的獨輪車錦標賽。', series:'單輪車', soon:true, date:'2026-12-05' },
