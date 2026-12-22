@@ -17,8 +17,8 @@
    // { type:'ride', title:'作品名稱', desc:'一句話介紹', youtube:'dQw4w9WgXcQ', series:'騎乘安全', date:'2026-12-31' },
    ========================================================== */
 window.STUDIO_ITEMS = [
-  { type:'anim', title:'《星月令》國風 AI 女團 MV', desc:'「我把夜空折成信，寄給夢裡的人。」四人國風女團的 AI 原創音樂 MV，附繁中歌詞。', youtube:'vnUnBICwZ8o', series:'AI 音樂 MV', isNew:true, date:'2026-12-22' },
-  { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌', desc:'用 AI 製作的原創音樂 MV。', youtube:'Wl6Rc68VAtM', series:'AI 音樂 MV', featured:true, isNew:true, date:'2026-12-06' },
+  { type:'anim', title:'《星月令》國風 AI 女團 MV', desc:'「我把夜空折成信，寄給夢裡的人。」四人國風女團的 AI 原創音樂 MV，附繁中歌詞。', youtube:'vnUnBICwZ8o', series:'AI 音樂 MV', featured:true, isNew:true, date:'2026-12-22' },
+  { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌', desc:'用 AI 製作的原創音樂 MV。', youtube:'Wl6Rc68VAtM', series:'AI 音樂 MV', isNew:true, date:'2026-12-06' },
   { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌（1 分鐘版）', desc:'同一首 AI 原創音樂 MV 的 1 分鐘精華版。', youtube:'AGVbPgLbINM', series:'AI 音樂 MV', isNew:true, date:'2026-12-06' },
   { type:'ride', title:'七十二歲的第一次', desc:'七十二歲那年，第一次騎上腳踏車的故事。完整版短片，6 分 16 秒。', youtube:'kjX64R1BCMw', series:'騎乘故事', date:'2026-11-23' },
   { type:'ride', title:'夜騎安全 5 件事（3D 版）', desc:'晚上騎車要注意的 5 件事，用 Blender 3D 動畫走一趟夜路。', series:'騎乘安全', soon:true, date:'2026-12-05' },
