@@ -17,6 +17,7 @@
    // { type:'ride', title:'作品名稱', desc:'一句話介紹', youtube:'dQw4w9WgXcQ', series:'騎乘安全', date:'2026-12-31' },
    ========================================================== */
 window.STUDIO_ITEMS = [
+  { type:'sim', title:'佛羅里達飄移模擬', desc:'開著拉力車甩尾、衝過水池，最後跳上車頂。15 段飄移特技，可以自己切換視角和畫質。', url:'sims/florida-drift/', image:'images/florida-drift.jpg', series:'賽車', featured:true, isNew:true, date:'2026-12-23' },
   { type:'anim', title:'《星月令》國風 AI 女團 MV', desc:'「我把夜空折成信，寄給夢裡的人。」四人國風女團的 AI 原創音樂 MV，附繁中歌詞。', youtube:'vnUnBICwZ8o', series:'AI 音樂 MV', featured:true, isNew:true, date:'2026-12-22' },
   { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌', desc:'用 AI 製作的原創音樂 MV。', youtube:'Wl6Rc68VAtM', series:'AI 音樂 MV', isNew:true, date:'2026-12-06' },
   { type:'anim', title:'Inside These Walls 這些牆裡唯一的歌（1 分鐘版）', desc:'同一首 AI 原創音樂 MV 的 1 分鐘精華版。', youtube:'AGVbPgLbINM', series:'AI 音樂 MV', isNew:true, date:'2026-12-06' },

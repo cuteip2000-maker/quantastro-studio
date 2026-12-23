@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>佛羅里達飄移模擬</title>
+<meta name="claude:search" content="3D 賽車飄移模擬，重現 Gymkhana 2022 影片中 0:55 到 7:41 的 15 段駕駛特技。觀眾可以播放、拖曳時間軸，並在車手、追車、空拍、路邊、對手等 11 種視角間切換。畫面是陽光下的佛羅里達街道、跨海大橋與機場跑道。racing drift simulator, replay viewer, multi-camera.">
+<meta name="description" content="3D 賽車飄移模擬：15 段駕駛特技，可以切換多種視角。"><meta property="og:title" content="佛羅里達飄移模擬"><meta property="og:description" content="3D 賽車飄移模擬：15 段駕駛特技，可以切換多種視角。"><meta property="og:url" content="https://studio.quantastro.org/sims/florida-drift/"><meta property="og:image" content="https://studio.quantastro.org/images/florida-drift.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Noto+Sans+TC:wght@500;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bar:light-dark(#fff,#15181c);--ink:light-dark(#16191d,#f3f4f5);--dim:light-dark(#5a6168,#a9b0b6);--rail:light-dark(#d9dde0,#363b41);--red:#d8262c;--hover:light-dark(#eef0f2,#262b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#7fb4d6;color:var(--ink);font:500 15px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,select,summary{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:2px}
+#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#hud{position:fixed;left:0;top:0;width:100%;pointer-events:none}#hud[hidden]{display:none}
+.over{position:fixed;color:#fff;text-shadow:0 1px 3px #000a,0 0 18px #0007;pointer-events:none}
+#title{left:24px;top:18px;max-width:min(560px,62vw)}
+#title h1{margin:0;font-weight:900;font-size:clamp(22px,3.4vw,38px);line-height:1.15}
+#title p{margin:4px 0 0;font-size:clamp(14px,1.5vw,17px)}
+#speed{right:24px;bottom:150px;text-align:right;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:700;line-height:.86}
+#kmh{font-size:clamp(64px,9vw,118px);font-variant-numeric:tabular-nums}
+#speed small{font-size:22px;margin-left:6px}
+#gear{display:inline-block;font-size:34px;background:var(--red);padding:5px 14px 7px 10px;margin-right:10px;vertical-align:8px;text-shadow:none}
+#tach{height:8px;width:min(260px,40vw);margin:10px 0 0 auto;background:#0006;overflow:hidden}
+#rpm{height:100%;background:linear-gradient(90deg,#fff 72%,var(--red) 88%);transform-origin:left;transform:scaleX(0)}
+#drift{height:26px;margin-top:8px;font:900 18px/26px "Noto Sans TC",sans-serif}
+#tools{position:fixed;right:16px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:36vw}
+#tools>*,#show{background:var(--bar);padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);min-height:44px}
+#tools>:hover,#show:hover{background:var(--hover)}
+#show{position:fixed;right:16px;top:14px;opacity:.75}#show[hidden]{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar)}
+#views{display:flex;overflow-x:auto;scrollbar-width:none}
+#views button{flex:1 0 auto;padding:0 13px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;height:50px}
+#views b{font:italic 700 17px "Barlow Condensed",sans-serif;color:var(--dim)}
+#views button:hover{background:var(--hover)}
+#views [aria-pressed=true]{background:var(--red);color:#fff}#views [aria-pressed=true] b{color:#fff}
+#line{display:flex;gap:3px;height:28px;padding:0 24px;align-items:center;touch-action:none;cursor:pointer}
+.seg{height:28px;min-height:0;padding:0;position:relative}
+.seg::before{content:"";position:absolute;inset:10px 0;background:var(--rail)}
+.seg i{position:absolute;left:0;top:10px;bottom:10px;background:var(--red);width:0}
+.seg:hover::before,.seg.now::before{inset:7px 0}.seg.now i,.seg:hover i{top:7px;bottom:7px}
+#ctl{display:flex;align-items:center;gap:4px;padding:0 18px 8px}
+#ctl button{width:48px;display:grid;place-items:center}#ctl button:hover,summary:hover{background:var(--hover)}
+#ctl svg{width:24px;height:24px;fill:currentColor}
+#play .b{display:none}#play.on .a{display:none}#play.on .b{display:block}
+#clock{font-variant-numeric:tabular-nums;margin:0 10px;white-space:nowrap}
+#hint{flex:1;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+select{background:var(--bar);padding:0 6px;font-size:16px}
+details{position:relative}summary{list-style:none;padding:0 14px;display:flex;align-items:center;white-space:nowrap}summary::-webkit-details-marker{display:none}
+#chapters{position:absolute;right:0;bottom:52px;width:min(430px,calc(100vw - 24px));max-height:min(60vh,560px);overflow:auto;background:var(--bar);box-shadow:0 8px 40px #0006;padding:6px}
+#chapters button{display:flex;gap:14px;width:100%;text-align:left;padding:8px 10px;place-items:start}
+#chapters b{font:italic 700 20px/1.2 "Barlow Condensed",sans-serif;width:42px;flex:none}#chapters small{display:block;color:var(--dim);font-size:13px}
+#chapters .now b{color:var(--red)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#2f79c8;color:#fff;font-weight:900;font-size:clamp(24px,5vw,44px);text-align:center;padding:24px}#load p{font-size:16px;font-weight:500;margin:10px 0 0}
+.bare #bar,.bare #tools,.bare .over{display:none}
+@media(max-width:760px){#title{left:16px;top:66px;max-width:calc(100vw - 32px)}#tools{left:12px;right:12px;max-width:none;top:10px;justify-content:flex-start;gap:4px}#tools>*{padding:0 11px}#speed{right:16px;bottom:146px}#gear{font-size:26px}#hint{display:none}#clock{flex:1 0 auto}#clock~details .w{display:none}#clock .w{display:none}select{padding:0 2px;font-size:15px}#qual{width:92px}#rate{width:66px}summary{padding:0 6px}#line{padding:0 12px}#ctl{padding:0 6px 6px}#ctl button{width:38px}#clock{margin:0 2px}details{position:static}#chapters{right:12px;bottom:60px}}
+@media(max-height:480px){#title p{display:none}#speed{bottom:134px}#kmh{font-size:52px}}
+</style></head><body>
+<canvas id="c" aria-label="賽車飄移 3D 模擬畫面"></canvas><canvas id="hud" aria-hidden="true"></canvas>
+<div id="title" class="over"><h1 id="name"></h1><p id="note"></p><p id="star"></p></div>
+<div id="speed" class="over"><span id="gear">1</span><span id="kmh">0</span><small>km/h</small><div id="tach"><div id="rpm"></div></div><div id="drift"></div></div>
+<div id="tools"><button id="snd" aria-pressed="false">音效關</button><button id="full">全螢幕</button><button id="hide">隱藏介面</button><a id="src" href="https://www.youtube.com/watch?v=LXzPkkQirnM" target="_blank" rel="noopener">對照原片</a></div>
+<button id="show" hidden>顯示介面</button>
+<div id="bar"><div id="views" role="group" aria-label="視角"></div><div id="line" role="group" aria-label="段落時間軸"></div>
+<div id="ctl"><button id="prev" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="play" aria-label="播放"><svg class="a" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="next" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7L4 19z"/></svg></button>
+<span id="clock"><span class="w">影片 </span><span id="time">0:55</span></span><span id="hint"></span>
+<select id="qual" aria-label="畫質"><option value="auto" selected>畫質自動</option><option value="std">標準 1080p</option><option value="high">高 2K</option><option value="ultra">最高 4K</option></select>
+<select id="rate" aria-label="播放速度"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select>
+<details id="list"><summary><span class="w">15 個</span>段落</summary><div id="chapters"></div></details></div></div>
+<div id="load"><div>正在搭建佛羅里達<p id="msg">載入 3D 引擎與賽道</p></div></div>
+<script>addEventListener('error',e=>{const m=document.getElementById('msg');if(m)m.textContent='無法啟動 3D 畫面，請重新整理或換用支援 WebGL 的瀏覽器。'},true)</script>
+<script src="js/three.min.js"></script>
+<script src="js/images.js"></script><script src="js/images-cockpit.js"></script><script src="js/images-car.js"></script><script src="js/images-heli.js"></script>
+<script src="js/images-splash.js"></script><script src="js/core.js"></script><script src="js/air.js"></script><script src="js/route.js"></script><script src="js/body.js"></script><script src="js/car.js"></script><script src="js/driver.js"></script><script src="js/humans.js"></script><script src="js/mover.js"></script><script src="js/cockpits.js"></script><script src="js/flight.js"></script><script src="js/actors.js"></script><script src="js/fx.js"></script><script src="js/props.js"></script><script src="js/places.js"></script><script src="js/sets.js"></script><script src="js/cameras.js"></script><script src="js/photo.js"></script><script src="js/sound.js"></script><script src="js/post.js"></script><script src="js/main.js"></script>
+</body></html>
