@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>天門山甩尾賽</title>
+<meta name="claude:search" content="3D 賽車遊戲，駕駛黑色皮卡在 11.1 公里的天門山通天大道上計時爬坡。用鍵盤或手把操作油門、煞車、轉向和手煞車甩尾，有六個分段、甩尾計分、獎牌、最佳紀錄和幽靈車。racing game, hill climb, touge, drift, time attack, ghost car.">
+<meta name="description" content="3D 賽車遊戲：開著皮卡沿真實地圖上的通天大道，甩尾爬上天門洞，和自己的幽靈車比快。"><meta property="og:title" content="天門山甩尾賽"><meta property="og:description" content="3D 賽車遊戲：開著皮卡沿真實地圖上的通天大道，甩尾爬上天門洞，和自己的幽靈車比快。"><meta property="og:url" content="https://studio.quantastro.org/sims/tianmen-race/"><meta property="og:image" content="https://studio.quantastro.org/images/tianmen-race.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--dim:#c3cfca;--deep:#0f201d;--red:#d2281c;--gold:#ffd25e;--good:#7ff0a8;--bad:#ff8d7d;--num:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;overflow:hidden;background:#a9babb;color:var(--ink);font:500 16px/1.45 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+b,time,.n{font-variant-numeric:tabular-nums}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+/* on the road */
+#hudAll{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000b,0 0 16px #0007}#hudAll>*,#count{position:absolute}
+#clock{left:26px;top:18px}#stageName{font-weight:700;font-size:18px}#time{font:italic 700 58px/1 var(--num);font-variant-numeric:tabular-nums}#delta{font-weight:900;font-size:21px;min-height:30px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+#splits{list-style:none;margin:4px 0 0;padding:0;font-size:15px}#splits li{display:flex;gap:10px}#splits span{width:5.2em}#splits b{font-family:var(--num);font-style:italic;font-size:18px}#splits i{font:italic 700 18px var(--num)}
+#note{left:50%;top:16px;transform:translate(-50%,-130px);transition:transform .22s ease-out;display:flex;align-items:center;gap:12px;background:var(--deep);padding:8px 20px 8px 12px;min-width:206px;text-shadow:none}#note.on{transform:translate(-50%,0)}#note.hot{background:var(--red)}
+#note svg{width:58px;height:58px;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#bend{font-weight:900;font-size:22px;line-height:1.2}#dist{font-size:18px;font-variant-numeric:tabular-nums}
+#speed{right:28px;bottom:26px;text-align:right;font-family:var(--num);font-style:italic;font-weight:700;line-height:.86}#kmh{font-size:clamp(76px,9vw,124px);font-variant-numeric:tabular-nums}#speed small{font-size:23px;margin-left:6px}#gear{display:inline-block;font-size:36px;background:var(--red);padding:6px 14px 8px 11px;margin-right:10px;vertical-align:8px;text-shadow:none;min-width:44px;text-align:center}
+#tach{height:9px;width:270px;margin:12px 0 0 auto;background:#0007;overflow:hidden}#rpm{height:100%;background:linear-gradient(90deg,#fff 74%,var(--red) 90%);transform-origin:left;transform:scaleX(0)}
+#map{right:26px;top:16px;text-align:right}#mapc{width:142px;height:214px;display:block;margin-left:auto}#mapt{margin:2px 0 0;font-size:15px}
+#drift{left:50%;bottom:92px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .2s}#drift.on{opacity:1}#dpts{font:italic 700 66px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--gold)}#dinfo{font-weight:700;font-size:19px}
+#total{left:26px;bottom:52px;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}#keys{left:26px;bottom:26px;font-size:14px}
+#flash{left:0;right:0;top:27%;text-align:center;font-weight:900;font-size:30px;opacity:0}#flash.good,#flash.bad,#flash.gold,#flash.plain{opacity:1}#flash.gold{color:var(--gold)}
+#toast{left:0;right:0;bottom:200px;text-align:center;font-weight:700;font-size:22px}
+#count{left:0;right:0;top:30%;text-align:center;font:italic 700 170px/1 var(--num),"Noto Sans TC";text-shadow:0 3px 18px #0009;pointer-events:none}
+.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(1.35)}to{transform:scale(1)}}
+#credit{position:fixed;z-index:9;right:10px;bottom:4px;font-size:13px;text-shadow:0 1px 3px #000c;margin:0}#credit a{color:#fff}
+/* panels */
+.panel{position:fixed;overflow:auto;background:var(--deep)}
+#menu{left:0;top:0;bottom:0;width:min(500px,100vw);padding:clamp(18px,3.4vh,38px) 32px 24px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-weight:900;font-size:clamp(38px,6.2vh,52px);line-height:1.05}h2{margin:0;font-weight:900;font-size:32px;line-height:1.1}#menu>p{margin:0;color:var(--dim)}
+#runs{display:grid;margin:0 -32px;flex:none}#runs button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:6px 32px;min-height:56px}#runs button:hover{background:#1c3631}#runs [aria-pressed=true],#runs [aria-pressed=true]:hover{background:#f3f1ea;color:#14211e}#runs [aria-pressed=true] small{color:#465a54}
+#runs b{font-weight:900;font-size:18px;display:block;line-height:1.25}#runs small{color:var(--dim);font-size:13.5px;display:block;line-height:1.35}.rec{flex:none;display:flex;align-items:center;gap:8px}.rec b{font:italic 700 25px/1 var(--num)!important}
+[data-m]{font-style:normal;font-weight:900;font-size:13px;padding:2px 8px;color:#1b1a14;background:#d9dfe2}[data-m=金牌]{background:var(--gold)}[data-m=銅牌]{background:#dd9a66}
+.go{background:var(--red);font-weight:900;font-size:22px;min-height:58px;padding:0 28px}.go:hover{background:#ec3a2c}.line{background:#24423c;padding:0 18px;font-weight:700}.line:hover{background:#31564e}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;align-items:center;gap:6px;background:#1c3631;padding-left:12px;font-size:15px}.opts select{background:#1c3631;padding:0 8px;font-size:16px}.opts button{background:#1c3631;padding:0 14px;font-size:15px}.opts button:hover,.opts label:hover,.opts label:hover select{background:#2a4c45}
+#how{display:none;position:fixed;left:min(500px,100vw);right:0;bottom:0;margin:0;padding:12px 26px 30px;flex-wrap:wrap;gap:4px 24px;font-size:15px;background:#0f201dd9}.menu #how{display:flex}#how div{display:flex;gap:8px}#how dt{font-weight:900}#how dd{margin:0;color:var(--dim)}@media(max-width:900px){.menu #how{display:none}}
+#pause,#result{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:28px 32px;display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:10px}.row .go{flex:1}
+#result{left:auto;right:0;top:0;bottom:0;transform:none;max-height:none;align-content:center}#resTime{font:italic 700 92px/.9 var(--num);font-variant-numeric:tabular-nums}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top [data-m]{font-size:19px;padding:5px 14px}#result p{margin:0}#resNext{color:var(--dim)}
+#resStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin:0}#resStats dt{color:var(--dim);font-size:14px}#resStats dd{margin:0;font-weight:900;font-size:19px}
+#resSplits{list-style:none;margin:0;padding:0}#resSplits li{display:grid;grid-template-columns:1fr auto 4.2em;gap:14px;padding:4px 0}#resSplits b,#resSplits i{font:italic 700 21px/1.2 var(--num);text-align:right}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--deep);text-align:center;padding:24px;z-index:5}#load h1{font-size:clamp(34px,7vw,64px)}#load p{margin:14px 0 18px;font-size:18px}#load div div{height:8px;background:#29443e;width:min(420px,80vw);margin:auto}#bar{height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.touch{display:none;color:var(--gold)!important}@media(pointer:coarse) and (hover:none){.touch{display:block}}
+@media(max-width:900px){#mapc{width:92px;height:139px}#time{font-size:44px}#keys{display:none}#drift{bottom:170px}#result{width:100vw}}
+@media(max-width:700px){#note{top:170px}#menu{padding-inline:18px}#runs{margin-inline:-18px}#runs button{padding-inline:18px}}
+@media(max-height:760px){#menu{gap:10px}#runs button{min-height:48px;padding-block:3px}.go{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}#note{transition:none}}
+</style></head><body>
+<canvas id="c" aria-label="天門山山路 3D 賽車畫面"></canvas>
+<div id="hudAll" hidden>
+<div id="clock"><div id="stageName"></div><div id="time">0:00.00</div><div id="delta"></div><ol id="splits"></ol></div>
+<div id="note"><svg viewBox="0 0 52 52" aria-hidden="true"><path id="arrow" d=""/></svg><div><div id="bend"></div><div id="dist"></div></div></div>
+<div id="map"><canvas id="mapc" role="img" aria-label="全線地圖，紅點是你，藍點是幽靈車"></canvas><p id="mapt"></p></div>
+<div id="drift"><div id="dpts">0</div><div id="dinfo"></div></div><div id="flash" role="status"></div><div id="toast" role="status"></div>
+<div id="total"></div><div id="keys">空白鍵 手煞車　R 回到路上　C 視角　T 重跑　Esc 暫停</div>
+<div id="speed"><span id="gear">N</span><span id="kmh">0</span><small>km/h</small><div id="tach"><div id="rpm"></div></div></div>
+</div>
+<div id="count" aria-live="assertive"></div>
+<p id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">地形：AWS Terrain Tiles</a></p>
+<section id="menu" class="panel" hidden>
+<div><h1>天門山甩尾賽</h1></div><p>開著皮卡沿真實的通天大道爬上天門洞，跟時間和自己的幽靈車比。</p><p class="touch">這一版要用電腦的鍵盤或手把玩。</p>
+<div id="runs" role="group" aria-label="選擇路段"></div><button id="startBtn" class="go">開始比賽</button><p id="goal"></p>
+<div class="opts"><label>幽靈車<select class="ghostSel" id="g1"><option value="last">上一次</option><option value="best">最佳紀錄</option><option value="off">不要</option></select></label><label>視角<select class="camSel" id="v1"></select></label><label>畫質<select class="qualSel" id="q1"><option value="auto">自動</option><option value="low">順暢</option><option value="std">標準</option><option value="high">高</option><option value="ultra">最高 4K</option></select></label><button class="sndBtn"></button><button id="full">全螢幕</button><claude-share style="--claude-color:#fff;--claude-background:#1d3733;--claude-radius:0;--claude-height:44px"></claude-share></div>
+
+</section>
+<dl id="how"><div><dt>↑↓ 或 W S</dt><dd>油門、煞車倒車</dd></div><div><dt>←→ 或 A D</dt><dd>轉向</dd></div><div><dt>空白鍵</dt><dd>手煞車甩尾</dd></div><div><dt>R</dt><dd>回到路上</dd></div><div><dt>C／B</dt><dd>換視角／看後面</dd></div><div><dt>T／Esc</dt><dd>重跑／暫停</dd></div><div><dt>手把</dt><dd>RT 油門、LT 煞車、A 手煞車</dd></div></dl>
+<section id="pause" class="panel" hidden><h2>暫停</h2><button id="goOn" class="go">繼續</button><div class="row"><button class="line" data-again>從頭再跑</button><button class="line" data-menu>回選單</button></div>
+<div class="opts"><label>視角<select class="camSel" id="v2"></select></label><label>畫質<select class="qualSel" id="q2"><option value="auto">自動</option><option value="low">順暢</option><option value="std">標準</option><option value="high">高</option><option value="ultra">最高 4K</option></select></label><button class="sndBtn"></button></div></section>
+<section id="result" class="panel" hidden><div class="top"><h2 id="resName"></h2><span id="resMedal" data-m=""></span></div><div id="resTime"></div><p id="resNote"></p><p id="resNext"></p><dl id="resStats"></dl><ol id="resSplits"></ol><div class="row"><button id="againBtn" class="go" data-again>再跑一次</button><button id="nextBtn" class="line">下一段</button><button class="line" data-menu>回選單</button></div></section>
+<div id="load"><div><h1>天門山甩尾賽</h1><p id="msg">載入中</p><div><div id="bar"></div></div></div></div>
+<script>addEventListener('error',e=>{const m=document.getElementById('msg');if(m)m.textContent='無法啟動 3D 畫面，請重新整理，或換用支援 WebGL 的瀏覽器。'},true)</script>
+<script src="js/three.min.js"></script>
+<script src="js/images.js"></script>
+<script src="js/core.js"></script>
+<script src="js/air.js"></script>
+<script src="js/map.js"></script>
+<script src="js/track.js"></script>
+<script src="js/truck.js"></script>
+<script src="js/driver.js"></script>
+<script src="js/humans.js"></script>
+<script src="js/cockpits.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/props.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/forest.js"></script>
+<script src="js/things.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/drive.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/post.js"></script>
+<script src="js/game.js"></script>
+</body></html>
