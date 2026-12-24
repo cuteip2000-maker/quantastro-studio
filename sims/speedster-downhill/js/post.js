@@ -6,6 +6,8 @@ const QUALITY = {
   ultra: { w: 3840, over: 4, shadow: 8192, span: 85, ao: 20, blur: 15, bloom: 1, rays: 1, live: 1, name: '最高' },
 };
 const EXPOSE = 1 / 65, MOVERS = 4;
+// The bike and rider write 2 in the alpha channel. Motion blur then follows them pixel by pixel, and the ground seen between the wheels blurs like the rest of the road.
+function markOwn(root) { root.traverse(o => { if (!o.isMesh) return; for (const m of [o.material].flat()) { if (m.userData.own) continue; m.userData.own = 1; if (m.transparent) { Object.assign(m, { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); continue; } const f = m.onBeforeCompile, k = m.customProgramCacheKey, plain = k === THREE.Material.prototype.customProgramCacheKey; m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.fragmentShader = s.fragmentShader.replace(/}\s*$/, 'gl_FragColor.a=2.;\n}'); }; m.customProgramCacheKey = () => 'own' + (plain ? f.toString() : k.call(m)); m.needsUpdate = true; } }); }
 function makePost(renderer) {
   const gl = renderer.getContext(), HF = THREE.HalfFloatType, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
   const vs = 'varying vec2 uv0; void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}', U = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { value: v }]));
@@ -40,9 +42,9 @@ function makePost(renderer) {
     float rnd(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
     void main(){vec3 c;
     #if BLUR
-      float d=texture2D(tD,uv0).r;vec2 v=vec2(0.);if(amt>0.){vec4 w=inv*vec4(vec3(uv0,d)*2.-1.,1.);w/=w.w;vec4 p=w;for(int i=0;i<${MOVERS};i++){vec3 q=(mi[i]*w).xyz;if(all(greaterThan(q,lo[i]))&&all(lessThan(q,hi[i]))){p=mp[i]*vec4(q,1.);break;}}vec4 o=prev*p;if(o.w>.01)v=(uv0-(o.xy/o.w*.5+.5))*amt;if(hold>.5&&all(greaterThan((mi[0]*w).xyz,lo[0]))&&all(lessThan((mi[0]*w).xyz,hi[0])))v=vec2(0.);float L=length(v*vec2(asp,1.));v*=min(1.,.045/max(L,1e-5))*clamp(texture2D(t,uv0).a*1.25-.25,0.,1.);} // smoke and spray hang still in the picture: they must not be dragged along with the road behind them
+      float d=texture2D(tD,uv0).r,own=step(1.5,texture2D(t,uv0).a);vec2 v=vec2(0.);if(amt>0.){vec4 w=inv*vec4(vec3(uv0,d)*2.-1.,1.);w/=w.w;vec4 p=w;bool rode=false;if(own>.5)for(int i=0;i<${MOVERS};i++){vec3 q=(mi[i]*w).xyz;if(all(greaterThan(q,lo[i]))&&all(lessThan(q,hi[i]))){p=mp[i]*vec4(q,1.);rode=true;break;}}vec4 o=prev*p;if(o.w>.01)v=(uv0-(o.xy/o.w*.5+.5))*amt;if(own>.5&&(hold>.5||!rode))v=vec2(0.);float L=length(v*vec2(asp,1.));v*=min(1.,.045/max(L,1e-5))*clamp(texture2D(t,uv0).a*1.25-.25,0.,1.);} // smoke and spray hang still in the picture: they must not be dragged along with the road behind them
 
-      if(dot(v,v)>1e-7){float j=rnd(gl_FragCoord.xy+seed)-.5,W=0.;c=vec3(0.);for(int i=0;i<BLUR;i++){vec2 u=clamp(uv0+v*((float(i)+.5+j)/float(BLUR)-.5),.001,.999);float e=texture2D(tD,u).r,k=(1.-e)>(1.-d)*1.6+1e-6?.0:1.;c+=get(u)*k;W+=k;}c=W>0.?c/W:get(uv0);}else c=get(uv0);
+      if(dot(v,v)>1e-7){float j=rnd(gl_FragCoord.xy+seed)-.5,W=0.;c=vec3(0.);for(int i=0;i<BLUR;i++){vec2 u=clamp(uv0+v*((float(i)+.5+j)/float(BLUR)-.5),.001,.999);float e=texture2D(tD,u).r,k=(1.-e)>(1.-d)*1.6+1e-6?.0:1.;k*=own>.5?1.:step(texture2D(t,u).a,1.2);c+=get(u)*k;W+=k;}c=W>0.?c/W:get(uv0);}else c=get(uv0);
     #else
       c=get(uv0);
     #endif

@@ -14,7 +14,7 @@ async function boot() {
   await msg('堆出山坡與賽道'); GROUND.build(); for (const t of GROUND.tiles.values()) GROUND.fill(t); const land = makeLand(scene);
   await msg('種下雲杉和草地'); const info = makeFlora(scene, renderer); await msg('搭起跳台、涵洞和纜車'); const props = makeProps(scene); await msg('組裝腳踏車和騎士'); let bike, man, pick = [1, 1]; const root = new THREE.Group(), men = []; root.matrixAutoUpdate = false; scene.add(root);
   // the chosen rider and bike; riders are kept once built, bikes are quick to build again
-  function outfit() { const [r, b] = pick; if (bike) { root.remove(bike.g, man.group); bike.g.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); } man = men[r] || (men[r] = makeRider(r)); bike = makeBike(b, RIDERS[r].no); root.add(bike.g, man.group); }
+  function outfit() { const [r, b] = pick; if (bike) { root.remove(bike.g, man.group); bike.g.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); } man = men[r] || (men[r] = makeRider(r)); bike = makeBike(b, RIDERS[r].no); root.add(bike.g, man.group); markOwn(root); }
   try { const q = JSON.parse(localStorage.getItem('speedster1') || '{}').pick; if (Array.isArray(q) && RIDERS[q[0]] && BIKES[q[1]]) pick = [q[0], q[1]]; } catch (e) { } outfit();
   // ghost of the best run: the same figure in one see-through colour
   const gm = new THREE.MeshBasicMaterial({ color: 0x9fe3ff, transparent: true, opacity: .3, depthWrite: false }), gb = makeBike(), gr = makeRider(), ghost = new THREE.Group(); ghost.matrixAutoUpdate = false; ghost.add(gb.g, gr.group); ghost.traverse(o => { if (o.isMesh) { o.material = gm; o.castShadow = o.receiveShadow = false; } }); ghost.visible = false; scene.add(ghost);
