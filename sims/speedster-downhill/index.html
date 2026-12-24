@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Speedster 腳踏車下坡</title>
+<meta name="claude:search" content="3D 登山車下坡計時賽遊戲，騎真實地圖上的 Leogang Speedster 世界盃賽道，從山上 1309 公尺衝到山下。玩家控制踩踏、前後煞車、壓車、趴低和跳躍，有第一人稱、跟拍、空拍和路邊轉播視角、分段計時與幽靈車。Downhill mountain bike race game, time trial.">
+<meta name="description" content="3D 登山車下坡計時賽：騎真實地圖上的 Leogang Speedster 賽道，三位選手、三台車任你搭配。"><meta property="og:title" content="Speedster 腳踏車下坡"><meta property="og:description" content="3D 登山車下坡計時賽：騎真實地圖上的 Leogang Speedster 賽道，三位選手、三台車任你搭配。"><meta property="og:url" content="https://studio.quantastro.org/sims/speedster-downhill/"><meta property="og:image" content="https://studio.quantastro.org/images/speedster-downhill.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,900&family=Noto+Sans+TC:wght@500;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bar:light-dark(#f6f5f0,#17191b);--ink:light-dark(#15181a,#f4f3ee);--dim:light-dark(#565c5e,#adb2b1);--hover:light-dark(#e6e4da,#2a2e30);--red:#cf3219;--num:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#8fb0c6;color:var(--ink);font:500 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;user-select:none;-webkit-user-select:none}
+button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.over{position:fixed;color:#fff;text-shadow:0 1px 3px #000b,0 0 16px #0008;pointer-events:none}
+#clock{left:24px;top:16px;font:italic 700 clamp(40px,6vw,72px)/.95 var(--num);font-variant-numeric:tabular-nums}
+#clock small{display:block;font:500 15px/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif;margin-top:4px}
+#sec{left:50%;top:18px;transform:translateX(-50%);text-align:center;max-width:44vw}#sec b{font-weight:900;font-size:clamp(20px,2.6vw,32px);line-height:1.2;display:block}#sec span{font-size:15px}
+#speed{right:24px;bottom:20px;text-align:right;font:italic 700 clamp(60px,9vw,112px)/.85 var(--num);font-variant-numeric:tabular-nums}#speed small{font-size:22px;margin-left:6px}
+#meters{right:24px;bottom:calc(clamp(60px,9vw,112px)*.85 + 34px);width:min(220px,34vw);display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:14px;text-align:right}
+#meters i{height:8px;background:#0007;display:block}#meters i b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}#stab b{background:#7fd46a!important}
+#split{left:50%;top:22%;transform:translateX(-50%);font:italic 700 clamp(34px,5vw,58px)/1 var(--num);text-align:center;white-space:nowrap}#split.good{color:#9df07f}#split.bad{color:#ffb09c}
+#big{left:0;right:0;top:34%;text-align:center;font:italic 900 clamp(70px,14vw,170px)/1 var(--num)}#big.msg{font:900 clamp(26px,4.4vw,50px)/1.3 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+#prof{left:24px;bottom:20px;width:min(400px,46vw);height:112px;display:block}
+#credit{left:24px;bottom:2px;font-size:13px;line-height:18px}#credit a{color:#fff;pointer-events:auto}
+#tools{position:fixed;right:16px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:52vw}
+#tools button,#tools select{background:var(--bar);padding:0 13px;height:44px}#tools button:hover,#tools select:hover{background:var(--hover)}
+#menu,#end{position:fixed;inset:0;display:grid;align-items:center;background:linear-gradient(90deg,#0d1a22d9,#0d1a2299 46%,#0d1a2200 78%);color:#fff;overflow:auto}
+.pane{padding:24px clamp(20px,6vw,88px);max-width:800px}
+h1{font:italic 900 clamp(48px,7vw,88px)/.84 var(--num);margin:0;letter-spacing:-.01em}h1+p{font-size:16px;margin:8px 0 12px;max-width:34em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.row button{padding:8px 18px;background:#ffffff26;color:#fff}.row button:hover{background:#ffffff42}.row [aria-pressed=true]{background:#fff;color:#15181a}
+.row button.go{background:var(--red);font-weight:900;font-size:21px;padding:12px 30px}.row button.go:hover{background:#e2432a}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.pick button{background:#ffffff26;color:#fff;padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;overflow:hidden}.pick button:hover{background:#ffffff42}.pick img{width:100%;height:clamp(66px,11vh,104px);object-fit:contain;display:block}#riders img{object-fit:contain;object-position:50% 100%}.pick span{padding:4px 8px;font-size:14px;line-height:1.35}.pick span b{display:block;font-weight:900;font-size:19px}.pick [aria-pressed=true]{background:#fff;color:#15181a}
+#hero{position:fixed;right:3vw;bottom:0;height:min(86vh,62vw);pointer-events:none;filter:drop-shadow(0 0 24px #0009)}@media(max-width:1000px),(max-height:500px){#hero{display:none}}.pane{position:relative}#menu h2{font-size:15px;font-weight:900;margin:0 0 4px}#about{margin:0 0 8px;font-size:15px;min-height:3em}#rates{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;font-size:14px}#rates li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}#rates i{height:8px;background:#ffffff33;display:block}#rates b{display:block;height:100%;background:#f2c230;transform-origin:left}
+.act{position:sticky;bottom:0;background:#0d1a22e0;margin:0 -12px;padding:10px 12px 2px}.act .row{margin:0 0 8px}@media(max-height:500px){#menu h1,#menu h1+p{display:none}.act{display:flex;gap:8px;flex-wrap:wrap}#menu .pane{padding-top:64px}}@media(max-width:560px){.pick button{grid-template-columns:1fr}#rates{grid-template-columns:repeat(2,1fr)}}.off #credit{left:auto;right:24px;z-index:2}@media(max-height:500px){.off #credit{display:block!important;inset:26px auto auto 20px;font-size:11px}}
+summary{cursor:pointer;min-height:32px}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:3px 26px;margin:6px 0 0;padding:0;list-style:none;font-size:15px}.keys li{display:flex;gap:10px}.keys b{flex:0 0 104px;font-weight:900}
+.pane .note{font-size:14px;color:#dbe4e8;margin:16px 0 0}
+#res{border-collapse:collapse;margin:18px 0;font-size:16px;width:min(520px,100%)}#res td{padding:6px 14px 6px 0;border-bottom:1px solid #ffffff3d}#res td+td{text-align:right;font:italic 700 24px/1 var(--num);font-variant-numeric:tabular-nums}
+#end h1{font-size:clamp(70px,13vw,150px)}
+#touch{position:fixed;inset:auto 0 0 0;height:210px;pointer-events:none}#touch div{position:absolute;pointer-events:auto;display:grid;place-items:center;background:#ffffff38;color:#fff;font-weight:900;touch-action:none;text-shadow:0 1px 3px #000a}#touch div.on{background:#ffffff80}
+#tl{left:12px;bottom:16px;width:84px;height:110px;font-size:30px}#tr{left:102px;bottom:16px;width:84px;height:110px;font-size:30px}#tp{right:12px;bottom:16px;width:84px;height:110px}#tb{right:102px;bottom:16px;width:76px;height:72px}#tj{right:102px;bottom:94px;width:76px;height:56px}#td{right:12px;bottom:132px;width:84px;height:52px}
+.touch #speed{bottom:auto;right:auto;left:20px;top:96px;font-size:46px}.touch #qual,.touch #full,.touch #sec span,.touch #meters,.touch #prof,.touch #credit{display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#1c4a35;color:#fff;font:italic 900 clamp(48px,10vw,120px)/1 var(--num);padding:20px}#load p{font:500 17px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;margin:14px 0 0}
+.off .play,.off #split,.off #big{display:none!important}
+@media(max-width:760px){#sec{top:auto;bottom:240px;left:16px;transform:none;text-align:left;max-width:60vw}#sec span{display:none}#clock{left:16px}#tools{max-width:62vw;gap:4px}#tools button,#tools select{padding:0 9px;font-size:14px}#prof{left:16px;height:80px}#menu,#end{background:#0d1a22c4}.keys{display:none}}
+</style></head><body class="off">
+<canvas id="c" aria-label="腳踏車下坡 3D 畫面"></canvas>
+<div id="clock" class="over play"><span id="time">0:00.0</span><small id="best"></small></div>
+<div id="sec" class="over play"><b id="secn"></b><span id="sect"></span></div>
+<div id="split" class="over" role="status"></div><div id="big" class="over" role="status"></div>
+<div id="meters" class="over play"><span>穩定</span><i id="stab"><b></b></i><span>前煞車</span><i id="mf"><b></b></i><span>後煞車</span><i id="mr"><b></b></i></div>
+<div id="speed" class="over play"><span id="kmh">0</span><small>km/h</small></div>
+<canvas id="prof" class="over play" role="img" aria-label="賽道高度剖面與目前位置"></canvas>
+<div id="credit" class="over"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　地形 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a></div>
+<div id="tools"><button id="bview">視角</button><button id="snd" aria-pressed="false">音效關</button><select id="qual" aria-label="畫質"><option value="auto">畫質自動</option><option value="low">省電 720p</option><option value="std">標準 1080p</option><option value="high">高 2K</option><option value="ultra">最高 4K</option></select><button id="full">全螢幕</button><button id="bmenu" class="play">選單</button></div>
+<div id="menu" hidden><img id="hero" alt=""><div class="pane"><h1>Speedster</h1><p>奧地利 Leogang 世界盃下坡賽道。彎道照地圖，高度照真實地形，從 1,309 公尺一路衝到 840 公尺。</p>
+<h2>選手</h2><div class="pick" id="riders" role="group" aria-label="選手"></div><h2>腳踏車</h2><div class="pick" id="bikes" role="group" aria-label="腳踏車"></div><p id="about"></p><ul id="rates"></ul>
+<div class="act"><div class="row" id="mode" role="group" aria-label="難度"><button data-m="easy">輕鬆：幫忙轉向和煞車</button><button data-m="std">標準：全部自己來</button></div>
+<div class="row"><button class="go" id="go">出發</button><button id="demo">看示範騎一趟</button><button id="cont" hidden>繼續</button></div></div>
+<details><summary>操作按鍵</summary><ul class="keys"><li><b>W 或 ↑</b>踩踏</li><li><b>A D 或 ← →</b>壓車轉彎</li><li><b>S 或 ↓</b>前後煞車一起</li><li><b>Z</b>只按前煞車</li><li><b>X</b>只按後煞車，可甩尾</li><li><b>Shift</b>趴低，直線更快</li><li><b>空白鍵</b>壓低後放開，跳起</li><li><b>1 2 3 4</b>切換視角</li><li><b>R</b>回到賽道</li><li><b>Esc</b>暫停選單</li></ul></details>
+<p class="note" id="mbest"></p></div></div>
+<div id="end" hidden><div class="pane"><p id="medal" style="font-size:22px;font-weight:900;margin:0"></p><h1 id="etime"></h1><table id="res"></table><div class="row"><button class="go" id="again">再騎一次</button><button id="tomenu">回選單</button></div></div></div>
+<div id="touch" hidden><div id="tl">◀</div><div id="tr">▶</div><div id="tp">踩踏</div><div id="tb">煞車</div><div id="tj">跳</div><div id="td">趴低</div></div>
+<div id="load"><div>Speedster<p id="msg">載入賽道與地形</p></div></div>
+<script>addEventListener('error',e=>{const m=document.getElementById('msg');if(m&&!window.__up)m.textContent='無法啟動 3D 畫面，請重新整理，或換用支援 WebGL 的瀏覽器。'},true)</script>
+<script src="js/three.min.js"></script><script src="js/images.js"></script><script src="js/data.js"></script><script src="js/cards.js"></script><script src="js/muse.js"></script><script src="js/core.js"></script><script src="js/air.js"></script><script src="js/track.js"></script><script src="js/garage.js"></script><script src="js/kit.js"></script><script src="js/ride.js"></script><script src="js/land.js"></script><script src="js/flora.js"></script><script src="js/humans.js"></script><script src="js/props.js"></script><script src="js/rider.js"></script><script src="js/sound.js"></script><script src="js/post.js"></script><script src="js/main.js"></script>
+</body></html>

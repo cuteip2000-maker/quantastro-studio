@@ -1,0 +1,14 @@
+// Three riders and three bikes. Every number is a multiplier on the standard rider and bike; 1 changes nothing.
+// pow pedalling, top the speed where pedalling runs out, cda air drag, roll rolling drag, grip tyre grip, turn how fast the bike leans over, brake, rough how much bumps upset it (lower is calmer), land how hard a landing it takes, hop
+const RIDERS = [
+  { id: 'rock', name: '磐石', kind: '力量型', no: '8', text: '踩踏最有力，出彎和平路加速快。身材重，左右換邊比較慢。', kg: 88, tall: 1.035, wide: 1.13, jer: 0xc9301c, jer2: 0x1a1c20, trim: 0xf2c230, pant: 0x1a1c20, lens: 0xe0a81e, f: { pow: 1.26, top: 1.12, turn: .94, grip: 1, hop: .86, land: 1.04 } },
+  { id: 'swift', name: '飛燕', kind: '技巧型', no: '26', text: '壓車最快，抓地最好，跳得高。踩踏力較小，遇到樹根石頭比較容易晃。', kg: 60, tall: .955, wide: .9, jer: 0x0f8f8c, jer2: 0xf0f1ec, trim: 0xff7a2f, pant: 0x20303a, lens: 0xe0641e, braid: 1, f: { pow: .93, turn: 1.2, grip: 1.07, hop: 1.2, rough: 1.07, land: .95 } },
+  { id: 'eagle', name: '老鷹', kind: '穩定型', no: '71', text: '經驗老到，顛簸和重落地都穩，煞車短。沒有特別快的一項。', kg: 76, tall: 1, wide: 1, jer: 0x233a78, jer2: 0xe9e4d6, trim: 0xe8b53a, pant: 0x23262d, lens: 0x5b8fd0, f: { pow: .9, top: .95, rough: .88, land: 1.15, brake: 1.08 } }];
+const BIKES = [
+  { id: 'gale', name: '疾風', kind: '競速車', text: '低風阻碳纖車架，前後 29 吋輪，直線最快。轉向慢，顛簸路段比較跳。', kg: 15.6, frame: 0xe9ebee, frame2: 0x15171a, accent: 0xd8261c, fork: 0xb88a3a, coil: 0xd8261c, rear: .37, tube: 1.12, aero: 1, f: { cda: .84, roll: .72, pow: 1.05, top: 1.1, turn: .92, rough: 1.04 } },
+  { id: 'lynx', name: '山貓', kind: '靈活車', text: '前 29 後 27.5 吋輪，車身輕短，換邊快又好跳。重落地和石頭路要小心。', kg: 14.4, frame: 0x7fb51f, frame2: 0x17191c, accent: 0x5a2f8f, fork: 0x1b1d21, coil: 0x5a2f8f, rear: .352, tube: .86, f: { turn: 1.18, grip: 1.045, hop: 1.2, rough: 1.1, land: .9 } },
+  { id: 'rhino', name: '犀牛', kind: '耐衝擊車', text: '避震行程最長，高轉點後搖臂，樹根石頭輾過去。車重，踩起來吃力。', kg: 18.4, frame: 0x3b4652, frame2: 0x101214, accent: 0xf07a18, fork: 0xc4c9ce, coil: 0xf07a18, rear: .37, tube: 1.2, high: 1, f: { rough: .7, land: 1.25, brake: 1.06, pow: .88, top: .95, roll: 1.2, cda: 1.04, turn: .94 } }];
+const FEEL = { pow: 1, top: 1, cda: 1, roll: 1, grip: 1, turn: 1, brake: 1, rough: 1, land: 1, hop: 1, kg: 95 };
+const setup = (r, b) => { const o = { ...FEEL }; for (const q of [RIDERS[r], BIKES[b]]) for (const k in q.f) o[k] *= q.f[k]; o.kg = RIDERS[r].kg + BIKES[b].kg + 3; return o; };
+// menu bars, 0 to 1, scaled so the nine pairings fill the bar
+const RATE = [['加速', o => o.pow / o.kg], ['極速', o => o.kg / (o.cda * .6 + o.roll * .4) * (.5 + o.top * .5)], ['靈活', o => o.turn], ['抓地', o => o.grip], ['穩定', o => -o.rough], ['耐撞', o => o.land]].map(([n, f]) => { const a = []; for (let r = 0; r < 3; r++) for (let b = 0; b < 3; b++) a.push(f(setup(r, b))); const lo = Math.min(...a), hi = Math.max(...a); return [n, o => .14 + .82 * (f(o) - lo) / (hi - lo)]; });
