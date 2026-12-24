@@ -18,6 +18,7 @@
    ========================================================== */
 window.STUDIO_ITEMS = [
   { type:'sim', title:'天門山甩尾賽', desc:'開著皮卡從山腳甩尾衝上天門洞！照真實地圖做的 11.1 公里通天大道，可以跑全程或挑六個路段練習，和自己的幽靈車比快。建議用電腦鍵盤玩。', url:'sims/tianmen-race/', image:'images/tianmen-race.jpg', series:'賽車', featured:true, isNew:true, date:'2026-12-24' },
+  { type:'sim', title:'天門山飄移模擬', desc:'看黑色皮卡一路甩尾攻上天門洞！照公開地圖重建的通天大道，15 段飄移，可以自己切換視角和畫質。', url:'sims/tianmen-drift/', image:'images/tianmen-drift.jpg', series:'賽車', featured:true, isNew:true, date:'2026-12-24' },
   { type:'sim', title:'Speedster 腳踏車下坡', desc:'從 1,309 公尺一路衝到山下！照真實地圖做的奧地利 Leogang 下坡賽道，三位選手、三台車自由搭配，和自己的最佳紀錄比快。', url:'sims/speedster-downhill/', image:'images/speedster-downhill.jpg', series:'腳踏車', featured:true, isNew:true, date:'2026-12-24' },
   { type:'sim', title:'佛羅里達飄移模擬', desc:'開著拉力車甩尾、衝過水池，最後跳上車頂。15 段飄移特技，可以自己切換視角和畫質。', url:'sims/florida-drift/', image:'images/florida-drift.jpg', series:'賽車', featured:true, isNew:true, date:'2026-12-23' },
   { type:'anim', title:'《星月令》國風 AI 女團 MV', desc:'「我把夜空折成信，寄給夢裡的人。」四人國風女團的 AI 原創音樂 MV，附繁中歌詞。', youtube:'vnUnBICwZ8o', series:'AI 音樂 MV', featured:true, isNew:true, date:'2026-12-22' },
