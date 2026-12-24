@@ -20,7 +20,11 @@ class Fall {
     this.rough = 0; this.M = new THREE.Matrix4(); this.sus = [0, 0, 0, 0]; this.sq = [0, 0]; this.out();
   }
   static ground(x, z, n) { const e = .25, h = GROUND.get(x, z); n.set(GROUND.get(x - e, z) - GROUND.get(x + e, z), 2 * e, GROUND.get(x, z - e) - GROUND.get(x, z + e)).normalize(); return h; }
-  step(dt) { for (let i = 0; i < 2; i++) { this.body(dt / 2); this.bike(dt / 2); } this.t += dt; this.out(); }
+  step(dt) {
+    this.t += dt; if (this.rise) this.rise.step(dt); else { for (let i = 0; i < 2; i++) { this.body(dt / 2); this.bike(dt / 2); } this.still = this.v.every(v => v.lengthSq() < .8) && this.bv.lengthSq() < .5 && this.bw.lengthSq() < 1.5 ? (this.still || 0) + dt : 0; if (this.t > 1.5 && (this.still > .25 || this.t > 3.4)) { this.rise = new Rise(this); this.s0 = this.ride.s; } }
+    this.out();
+  }
+  get done() { return this.rise ? this.rise.done : false; }
   body(dt) {
     const p = this.p, v = this.v, n = Fall.n || (Fall.n = new V3()), d = Fall.d || (Fall.d = new V3()), old = p.map(q => q.clone()); for (let i = 0; i < 13; i++) { v[i].y -= GR * dt; v[i].multiplyScalar(1 - .12 * dt); p[i].addScaledVector(v[i], dt); }
     const pull = (a, b, L, k) => { d.subVectors(p[b], p[a]); const l = d.length() || 1e-6, m = (l - L) / l * k / (PM[a] + PM[b]); p[a].addScaledVector(d, m * PM[a]); p[b].addScaledVector(d, -m * PM[b]); };
@@ -40,5 +44,6 @@ class Fall {
     if (deep > .004) x.addScaledVector(dn, (deep - .004) * .5); const o = SOLID.hit(x.x, x.z, .35); if (o) { const d = new V3(x.x - o[0], 0, x.z - o[1]).normalize(), vn = v.dot(d); if (vn < 0) { v.addScaledVector(d, -1.35 * vn); w.y += (Math.random() - .5) * 3; } x.addScaledVector(d, .02); } if (w.length() > 14) w.multiplyScalar(14 / w.length());
     for (const k of [0, 1]) { const s = this.sus; s[k + 2] += (-s[k] * 260 - s[k + 2] * 13) * dt; s[k] = clamp(s[k] + s[k + 2] * dt, -.03, .16); }
   }
-  out() { const r = this.ride, p = this.p; r.x = (p[0].x + p[1].x + p[2].x + p[3].x) / 4; r.z = (p[0].z + p[1].z + p[2].z + p[3].z) / 4; const g = GROUND.get(r.x, r.z); r.y = Math.max(g, (p[0].y + p[2].y) / 2 - .75); const v = this.v[0]; r.vx = v.x; r.vy = v.y; r.vz = v.z; r.v = Math.hypot(v.x, v.z); r.shake *= .985; const l = COURSE.locate(r.x, r.z, r.s); r.s = l.s; r.d = l.d; this.M.compose(this.x.clone().sub(this.com.clone().applyQuaternion(this.q)), this.q, new V3(1, 1, 1)); }
+  out() { const r = this.ride, p = this.p; r.x = (p[0].x + p[1].x + p[2].x + p[3].x) / 4; r.z = (p[0].z + p[1].z + p[2].z + p[3].z) / 4; const g = GROUND.get(r.x, r.z); r.y = Math.max(g, (p[0].y + p[2].y) / 2 - .75); const v = this.v[0]; r.vx = v.x; r.vy = v.y; r.vz = v.z; r.v = Math.hypot(v.x, v.z); r.shake *= .985; const l = COURSE.locate(r.x, r.z, r.s); r.s = l.s; r.d = l.d; this.place(); }
+  place() { this.M.compose(this.x.clone().sub(this.com.clone().applyQuaternion(this.q)), this.q, new V3(1, 1, 1)); }
 }
