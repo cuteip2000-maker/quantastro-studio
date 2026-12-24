@@ -17,7 +17,7 @@ function landMaterial(far) {
   m.onBeforeCompile = s => {
     for (const k of ['grass', 'herb', 'dirt', 'gravel', 'floor', 'stone']) s.uniforms['t_' + k] = { value: TEX[k] };
     s.vertexShader = 'attribute vec3 aC; attribute vec2 aM; varying vec3 vC,vW,vNw; varying vec2 vM;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW=(modelMatrix*vec4(position,1.)).xyz; vC=aC; vM=aM; vNw=normal;');
-    s.fragmentShader = `varying vec3 vC,vW,vNw; varying vec2 vM; uniform sampler2D t_grass,t_herb,t_dirt,t_gravel,t_floor,t_stone; float gH=0.,gR=1.;\n` + WEATHER + s.fragmentShader.replace('#include <color_fragment>', far ? `{
+    s.fragmentShader = `varying vec3 vC,vW,vNw; varying vec2 vM; uniform sampler2D t_grass,t_herb,t_dirt,t_gravel,t_floor,t_stone; float gH=0.,gR=1.; vec2 gD=vec2(0.);\n` + WEATHER + s.fragmentShader.replace('#include <color_fragment>', far ? `{
       vec3 N=normalize(vNw); float h=vW.y, n1=wn3(vW*.0021)*.6+wn3(vW*.0083)*.4, n2=wn3(vW*.021)*.55+wn3(vW*.067)*.45, n3=wn3(vW*.17);
       vec3 mead=mix(vec3(.105,.165,.040),vec3(.175,.205,.070),n2), wood=mix(vec3(.016,.034,.016),vec3(.036,.060,.024),n2*.7+n3*.3)*(.75+.5*n3), alp=mix(vec3(.115,.135,.052),vec3(.17,.165,.085),n2);
       float line=1650.+(n1-.5)*420.; float w=smoothstep(.40,.47,n1+(N.y<.93?.16:-.10)+smoothstep(880.,1100.,h)*.16)*(1.-smoothstep(line-60.,line+60.,h+(n2-.5)*160.));
@@ -37,9 +37,9 @@ function landMaterial(far) {
       float worn=mix(.95,.15,smoothstep(190.,196.,s)*(1.-smoothstep(300.,310.,s))+smoothstep(394.,404.,s)*(1.-smoothstep(560.,572.,s))); float edge=mix(-1.7,.12,worn)+(mid-.5)*1.5+(fine-.5)*.7; float t=(1.-smoothstep(edge-.25,edge+.45,e))*step(e,6.);
       float line=exp(-pow((d+sin(s*.11)*.5)/.85,2.)); vec3 soil=di*mix(vec3(1.22,1.17,1.10),vec3(.72,.65,.60),max(wd,.0)*.85)*mix(1.12,.80,line)*mix(.86,1.12,mid); soil=mix(soil,gr*vec3(.95,.9,.82),.32*smoothstep(806.,816.,s)*(1.-smoothstep(1436.,1444.,s)));
       c=mix(c,soil,t); float st=smoothstep(.80,.62,normalize(vNw).y)*(1.-t*.6)*smoothstep(-.2,.6,e); c=mix(c,di*.72,st*.8);
-      gH=t*(dot(b1,vec3(.4))*1.3+fine*.25)+(1.-t)*(dot(g,vec3(.5))*.9); gR=1.-t*.08; diffuseColor.rgb=c*mix(.78,1.,smoothstep(-.1,1.,e)*.5+.5); }`)
+      { float fk=t*(1.-smoothstep(.004,.022,length(fwidth(p)))); if(fk>0.){ const float E=.011; float h0=dot(b1,vec3(.4)); gD=vec2(dot(texture2D(t_dirt,(p+vec2(E,0.))*.33).rgb,vec3(.4))-h0,dot(texture2D(t_dirt,(p+vec2(0.,E))*.33).rgb,vec3(.4))-h0)*.055/E*fk; gD*=min(1.,1.1/max(length(gD),1e-4)); } } gH=(1.-t)*(dot(g,vec3(.5))*.9); gR=1.-t*.08; diffuseColor.rgb=c*mix(.78,1.,smoothstep(-.1,1.,e)*.5+.5); }`)
       .replace('#include <normal_fragment_maps>', far ? '#include <normal_fragment_maps>' : `#include <normal_fragment_maps>
- { float hh=gH*.045*(1.-smoothstep(.004,.016,length(fwidth(vW.xz)))); vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px); float dt=dot(px,r1); vec3 q=dFdx(hh)*r1+dFdy(hh)*r2; q*=min(1.,1.2*abs(dt)/max(length(q),1e-9)); normal=normalize(abs(dt)*normal-sign(dt)*q); }`);
+ { float hh=gH*.045*(1.-smoothstep(.004,.016,length(fwidth(vW.xz)))); vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px); float dt=dot(px,r1); vec3 q=dFdx(hh)*r1+dFdy(hh)*r2; q*=min(1.,1.2*abs(dt)/max(length(q),1e-9)); normal=normalize(abs(dt)*normal-sign(dt)*q); normal=normalize(normal-mat3(viewMatrix)*vec3(gD.x,0.,gD.y)); }`);
   }; m.customProgramCacheKey = () => 'land' + far; return m;
 }
 function makeLand(scene) {
