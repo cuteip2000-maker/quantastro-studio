@@ -94,7 +94,7 @@ dialog{width:min(960px,calc(100vw - 24px));padding:0;border:1px solid var(--line
 dialog::backdrop{background:rgba(6,7,10,.88)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px}.dh h3{margin:0;font-size:17px;line-height:1.4}
 .x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;font-size:22px;line-height:1;cursor:pointer}.x:hover{background:var(--panel2)}
-.vid{aspect-ratio:16/9;background:#000}.vid iframe{display:block;width:100%;height:100%;border:0}
+.vid{aspect-ratio:16/9;background:#000}.vid.tall{aspect-ratio:9/16;max-width:100%;height:min(78vh,178vw);margin:auto}.vid iframe{display:block;width:100%;height:100%;border:0}
 
 @media(max-width:860px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:18px}.lead{font-size:17px}
@@ -196,7 +196,7 @@ function thumb(i){const v=ytId(i.youtube),[c1,c2]=COLORS[i.type];
 
 function wrapLink(i,cls,inner){const v=ytId(i.youtube);
  if(!ready(i))return `<div class="${cls} soon" aria-label="${esc(i.title)}（製作中）">${inner}</div>`;
- return v?`<button class="${cls}" data-v="${v}" data-t="${esc(i.title)}">${inner}</button>`:`<a class="${cls}" href="${esc(safe(i.url))}" target="_blank" rel="noopener">${inner}</a>`;}
+ return v?`<button class="${cls}" data-v="${v}"${i.tall?' data-tall="1"':''} data-t="${esc(i.title)}">${inner}</button>`:`<a class="${cls}" href="${esc(safe(i.url))}" target="_blank" rel="noopener">${inner}</a>`;}
 
 function card(i){return wrapLink(i,'card',`${thumb(i)}<span class="kind"><span>${esc(TYPE_NAME[i.type])}${i.series?' · '+esc(i.series):''}</span>${i.isNew?'<span class="new">NEW</span>':''}</span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>`);}
 
@@ -213,10 +213,10 @@ function render(){
  $('empty').hidden=list.length>0;if(!list.length)$('empty').textContent=EMPTY[state.type]||'這裡還沒有內容。';}
 function setType(t,scroll){state.type=TYPE_NAME[t]?t:'all';state.series='';render();if(scroll)$('works').scrollIntoView();}
 
-function openVideo(id,title){$('dt').textContent=title;$('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;$('dlg').showModal();}
+function openVideo(id,title,tall){$('vid').classList.toggle('tall',!!tall);$('dt').textContent=title;$('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;$('dlg').showModal();}
 const closeVideo=()=>{$('vid').innerHTML='';if($('dlg').open)$('dlg').close();};$('dx').onclick=closeVideo;
 $('dlg').addEventListener('close',()=>$('vid').innerHTML='');$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeVideo();});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)openVideo(b.dataset.v,b.dataset.t);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)openVideo(b.dataset.v,b.dataset.t,b.dataset.tall);});
 $('types').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){history.replaceState(null,'',b.dataset.type==='all'?location.pathname:'#'+b.dataset.type);setType(b.dataset.type);}});
 $('series').addEventListener('click',e=>{const b=e.target.closest('[data-series]');if(b){state.series=b.dataset.series;render();}});
 function fromHash(){const h=location.hash.slice(1);if(TYPE_NAME[h]&&h!=='all'){setType(h,true);return true;}return false;}
