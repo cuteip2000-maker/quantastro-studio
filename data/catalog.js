@@ -17,6 +17,7 @@
    // { type:'ride', title:'作品名稱', desc:'一句話介紹', youtube:'dQw4w9WgXcQ', series:'騎乘安全', date:'2026-12-31' },
    ========================================================== */
 window.STUDIO_ITEMS = [
+  { type:'making', title:'3 天用 Muse 生成 85 支 AI 影片', desc:'三天、85 支、共 835 秒，最後額度又滿了。26 秒看完這份使用紀錄。', youtube:'W3Rxo7jtIxY', tall:true, image:'images/muse-usage-85.jpg', series:'AI 協作', isNew:true, date:'2026-12-26' },
   { type:'anim', title:'宿舍舞步大亂鬥', desc:'閃身步、狗熊哆嗦毛、軟趴趴爪手，三種舞步 30 秒全整合。（人物與畫面為 AI 生成）', youtube:'6Eg0BSL40So', series:'宿舍舞步', isNew:true, date:'2026-12-25' },
   { type:'anim', title:'宿舍手勢舞：10 秒跟著比', desc:'在宿舍裡跳一段 10 秒手勢舞。跟著一起比，看看你學會了嗎？（人物與畫面為 AI 生成）', youtube:'0DMfMvMJSDM', series:'宿舍舞步', isNew:true, date:'2026-12-25' },
   { type:'making', title:'Muse 圖生好了，Claude 卻拿不到？', desc:'用 Google Drive 當共用資料夾，讓兩個 AI 分工：Claude 出題、Muse 生圖，不用再一張一張轉貼。74 秒看完五個步驟。', youtube:'nEv1hxUa7e4', tall:true, image:'images/muse-claude-workflow.jpg', series:'AI 協作', isNew:true, date:'2026-12-25' },
