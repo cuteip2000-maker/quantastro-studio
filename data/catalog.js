@@ -17,6 +17,7 @@
    // { type:'ride', title:'作品名稱', desc:'一句話介紹', youtube:'dQw4w9WgXcQ', series:'騎乘安全', date:'2026-12-31' },
    ========================================================== */
 window.STUDIO_ITEMS = [
+  { type:'anim', title:'新年快樂 2027 跨年演唱會 MV', desc:'三、二、一，新年快樂！四位 AI 虛擬歌手男女合唱的原創跨年歌曲，1 分鐘，附繁中歌詞。', youtube:'C342zBBeT-I', series:'AI 音樂 MV', isNew:true, date:'2026-12-26' },
   { type:'anim', title:'《新年快樂演唱會》2027 跨年齊唱齊舞', desc:'四位歌手站上跨年舞台，在煙火裡齊唱齊舞：新年快樂，明年見！附繁中歌詞。（人物與畫面為 AI 生成）', youtube:'wb4V-t_4XnY', series:'AI 音樂 MV', isNew:true, date:'2026-12-26' },
   { type:'making', title:'3 天用 Muse 生成 85 支 AI 影片', desc:'三天、85 支、共 835 秒，最後額度又滿了。26 秒看完這份使用紀錄。', youtube:'W3Rxo7jtIxY', tall:true, image:'images/muse-usage-85.jpg', series:'AI 協作', isNew:true, date:'2026-12-26' },
   { type:'anim', title:'宿舍舞步大亂鬥', desc:'閃身步、狗熊哆嗦毛、軟趴趴爪手，三種舞步 30 秒全整合。（人物與畫面為 AI 生成）', youtube:'6Eg0BSL40So', series:'宿舍舞步', isNew:true, date:'2026-12-25' },
